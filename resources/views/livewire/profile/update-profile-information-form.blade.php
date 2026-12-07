@@ -30,6 +30,16 @@ new class extends Component
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique(User::class)->ignore($user->id)],
+        ], [
+            'name.required' => 'Укажите имя.',
+            'name.string' => 'Введите имя текстом.',
+            'name.max' => 'Имя должно содержать не более :max символов.',
+            'email.required' => 'Укажите адрес электронной почты.',
+            'email.string' => 'Введите адрес электронной почты текстом.',
+            'email.lowercase' => 'Введите адрес электронной почты строчными буквами.',
+            'email.email' => 'Введите корректный адрес электронной почты.',
+            'email.max' => 'Адрес электронной почты должен содержать не более :max символов.',
+            'email.unique' => 'Этот адрес электронной почты уже используется.',
         ]);
 
         $user->fill($validated);
@@ -65,39 +75,39 @@ new class extends Component
 <section>
     <header>
         <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Profile Information') }}
+            Данные профиля
         </h2>
 
         <p class="mt-1 text-sm text-gray-600">
-            {{ __("Update your account's profile information and email address.") }}
+            Здесь можно изменить имя и адрес электронной почты.
         </p>
     </header>
 
     <form wire:submit="updateProfileInformation" class="mt-6 space-y-6">
         <div>
-            <x-input-label for="name" :value="__('Name')" />
+            <x-input-label for="name" value="Имя" />
             <x-text-input wire:model="name" id="name" name="name" type="text" class="mt-1 block w-full" required autofocus autocomplete="name" />
             <x-input-error class="mt-2" :messages="$errors->get('name')" />
         </div>
 
         <div>
-            <x-input-label for="email" :value="__('Email')" />
+            <x-input-label for="email" value="Электронная почта" />
             <x-text-input wire:model="email" id="email" name="email" type="email" class="mt-1 block w-full" required autocomplete="username" />
             <x-input-error class="mt-2" :messages="$errors->get('email')" />
 
             @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail && ! auth()->user()->hasVerifiedEmail())
                 <div>
                     <p class="text-sm mt-2 text-gray-800">
-                        {{ __('Your email address is unverified.') }}
+                        Ваш адрес электронной почты ещё не подтверждён.
 
                         <button wire:click.prevent="sendVerification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            {{ __('Click here to re-send the verification email.') }}
+                            Отправить письмо повторно
                         </button>
                     </p>
 
                     @if (session('status') === 'verification-link-sent')
                         <p class="mt-2 font-medium text-sm text-green-600">
-                            {{ __('A new verification link has been sent to your email address.') }}
+                            Мы отправили новое письмо со ссылкой для подтверждения.
                         </p>
                     @endif
                 </div>
@@ -105,10 +115,10 @@ new class extends Component
         </div>
 
         <div class="flex items-center gap-4">
-            <x-primary-button>{{ __('Save') }}</x-primary-button>
+            <x-primary-button>Сохранить</x-primary-button>
 
             <x-action-message class="me-3" on="profile-updated">
-                {{ __('Saved.') }}
+                Данные сохранены.
             </x-action-message>
         </div>
     </form>
