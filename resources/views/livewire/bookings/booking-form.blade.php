@@ -57,7 +57,33 @@
             </div>
         </div>
 
-        @if ($tariffId && $totalPrice > 0)
+        @guest
+            <fieldset class="mt-6 border-t border-[#E3E8E2] pt-5">
+                <legend class="pr-3 font-semibold text-[#17211B]">Контактные данные</legend>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="sm:col-span-2">
+                        <label for="booking-guest-name" class="ui-label">Имя</label>
+                        <input id="booking-guest-name" name="guest_name" type="text" wire:model="guest_name"
+                               autocomplete="name" maxlength="255" required class="ui-input w-full">
+                        @error('guest_name') <p class="mt-1.5 text-sm text-[#A33F3F]">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="booking-guest-phone" class="ui-label">Телефон</label>
+                        <input id="booking-guest-phone" name="guest_phone" type="tel" wire:model="guest_phone"
+                               autocomplete="tel" maxlength="32" required class="ui-input w-full">
+                        @error('guest_phone') <p class="mt-1.5 text-sm text-[#A33F3F]">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="booking-guest-email" class="ui-label">Email</label>
+                        <input id="booking-guest-email" name="guest_email" type="email" wire:model="guest_email"
+                               autocomplete="email" maxlength="255" required class="ui-input w-full">
+                        @error('guest_email') <p class="mt-1.5 text-sm text-[#A33F3F]">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+            </fieldset>
+        @endguest
+
+        @if ($totalPrice !== null)
             <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#EAF3EE] px-4 py-4">
                 <span class="text-sm font-medium text-[#526057]">Стоимость бронирования</span>
                 <strong class="text-xl font-semibold text-[#176B4D]">{{ number_format($totalPrice, 2, ',', ' ') }} ₽</strong>

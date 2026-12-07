@@ -3,6 +3,7 @@
 use App\Livewire\BilliardTables\BilliardTableIndex;
 use App\Livewire\BilliardTables\BilliardTableShow;
 use App\Livewire\Bookings\BookingIndex;
+use App\Livewire\Bookings\GuestBookingShow;
 use App\Livewire\Bookings\MyBookings;
 use App\Livewire\Forms\BookingForm;
 use App\Livewire\Halls\HallIndex;
@@ -22,8 +23,12 @@ Route::view('profile', 'profile')
     ->name('profile');
 
 Route::get('book', BookingForm::class)
-    ->middleware('auth')
     ->name('booking.form');
+
+Route::get('/guest-bookings/{booking}', GuestBookingShow::class)
+    ->where('booking', 'BC-[A-Z0-9]{10}')
+    ->middleware('throttle:30,1')
+    ->name('guest-bookings.show');
 
 Route::get('/my-bookings', MyBookings::class)->middleware('auth')->name('my-bookings.index');
 
