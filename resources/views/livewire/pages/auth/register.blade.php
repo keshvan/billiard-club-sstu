@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use App\Rules\PhoneNumber;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -12,6 +13,7 @@ new #[Layout('layouts.guest')] class extends Component
 {
     public string $name = '';
     public string $email = '';
+    public string $phone = '';
     public string $password = '';
     public string $password_confirmation = '';
 
@@ -20,10 +22,15 @@ new #[Layout('layouts.guest')] class extends Component
      */
     public function register(): void
     {
+        $this->phone = trim($this->phone);
+
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'phone' => ['required', new PhoneNumber],
             'password' => ['required', 'string', 'confirmed', Rules\Password::defaults()],
+        ], [
+            'phone.required' => 'Укажите номер телефона.',
         ]);
 
         $validated['password'] = Hash::make($validated['password']);
@@ -55,6 +62,12 @@ new #[Layout('layouts.guest')] class extends Component
             <x-input-label for="email" value="Электронная почта" />
             <x-text-input wire:model="email" id="email" class="block mt-1 w-full" type="email" name="email" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
+
+        <div class="mt-4">
+            <x-input-label for="phone" value="Телефон" />
+            <x-text-input wire:model="phone" id="phone" class="block mt-1 w-full" type="tel" name="phone" required maxlength="32" autocomplete="tel" />
+            <x-input-error :messages="$errors->get('phone')" class="mt-2" />
         </div>
 
         <!-- Password -->
