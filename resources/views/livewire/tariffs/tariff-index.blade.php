@@ -30,32 +30,50 @@
 
         </div>
 
-        <div class="catalog-grid">
-            @forelse ($tariffs as $tariff)
-                <article wire:key="tariff-{{ $tariff->id }}" class="catalog-card">
-                    <div class="flex items-start justify-between gap-3">
-                        <p class="catalog-kicker">{{ $tariff->gameType->name }}</p>
-                        <span class="rounded-full bg-[#EAF3EE] px-3 py-1 text-xs font-medium text-[#176B4D]">{{ $tariff->day_of_week?->label() ?? 'Каждый день' }}</span>
-                    </div>
-                    <h2 class="catalog-title"><a href="{{ route('tariffs.show', $tariff) }}" wire:navigate class="hover:text-[#176B4D]">{{ $tariff->name }}</a></h2>
-                    <p class="mt-2 text-sm text-[#78827A]"><a href="{{ route('halls.show', $tariff->hall) }}" wire:navigate class="hover:text-[#176B4D]">{{ $tariff->hall->name }}</a></p>
-                    <div class="catalog-meta">
-                        <span>{{ substr($tariff->start_time, 0, 5) }}–{{ substr($tariff->end_time, 0, 5) }}</span>
-                        <strong class="text-[#17211B]">{{ number_format($tariff->price_per_hour, 2, ',', ' ') }} ₽ / час</strong>
-                    </div>
-                    <div class="mt-auto flex items-center justify-between pt-5">
-                        <a href="{{ route('tariffs.show', $tariff) }}" wire:navigate class="ui-link text-sm">Подробнее <span aria-hidden="true">→</span></a>
-                        @if (auth()->user()?->isAdmin())
-                            <div class="flex gap-3 text-xs text-[#78827A]">
-                                <button wire:click="edit({{ $tariff->id }})" class="hover:text-[#176B4D]">Изменить</button>
-                                <button wire:click="confirmDelete({{ $tariff->id }})" class="hover:text-[#A33F3F]">Удалить</button>
-                            </div>
+        <div class="surface-pad overflow-x-auto">
+            @php($isAdmin = auth()->user()?->isAdmin())
+            <table class="w-full text-left text-sm">
+                <thead class="border-b border-[#E3E8E2]">
+                    <tr>
+                        <th scope="col" class="px-3 py-2">Тариф</th>
+                        <th scope="col" class="px-3 py-2">Зал и игра</th>
+                        <th scope="col" class="px-3 py-2">Расписание</th>
+                        <th scope="col" class="px-3 py-2 text-right">Цена за час</th>
+                        @if ($isAdmin)
+                            <th scope="col" class="px-3 py-2">Действия</th>
                         @endif
-                    </div>
-                </article>
-            @empty
-                <div class="surface-pad col-span-full text-sm text-[#78827A]">Тарифов пока нет</div>
-            @endforelse
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#E3E8E2]">
+                    @forelse ($tariffs as $tariff)
+                        <tr wire:key="tariff-{{ $tariff->id }}">
+                            <th scope="row" class="px-3 py-3 font-medium">{{ $tariff->name }}</th>
+                            <td class="px-3 py-3">
+                                <a href="{{ route('halls.show', $tariff->hall) }}" wire:navigate class="ui-link">{{ $tariff->hall->name }}</a>
+                                <div>{{ $tariff->gameType->name }}</div>
+                            </td>
+                            <td class="px-3 py-3">
+                                {{ $tariff->day_of_week?->label() ?? 'Каждый день' }}
+                                <div class="whitespace-nowrap">
+                                    {{ substr($tariff->start_time, 0, 5) }}–{{ substr($tariff->end_time, 0, 5) }}
+                                    @if ($tariff->end_time < $tariff->start_time)
+                                        <span class="block text-xs text-[#526057]">До следующего дня</span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td class="whitespace-nowrap px-3 py-3 text-right font-semibold">{{ number_format($tariff->price_per_hour, 2, ',', ' ') }} ₽</td>
+                            @if ($isAdmin)
+                                <td class="px-3 py-3">
+                                    <button wire:click="edit({{ $tariff->id }})" class="ui-link">Изменить</button>
+                                    <button wire:click="confirmDelete({{ $tariff->id }})" class="text-[#A33F3F]">Удалить</button>
+                                </td>
+                            @endif
+                        </tr>
+                    @empty
+                        <tr><td colspan="{{ $isAdmin ? 5 : 4 }}" class="px-3 py-4">Тарифы не найдены</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
 
         <div class="mt-4">{{ $tariffs->links() }}</div>

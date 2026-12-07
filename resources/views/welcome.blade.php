@@ -9,11 +9,7 @@
                 <p class="mt-5 max-w-lg text-base leading-7 text-[#D8E8DF]">Выберите зал и стол, посмотрите тарифы и забронируйте удобное время.</p>
                 <div class="mt-8 flex flex-wrap gap-3">
                     <a href="{{ route('halls.index') }}" wire:navigate class="ui-button rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#123A2D] hover:bg-[#EAF3EE] focus:ring-white">Выбрать зал</a>
-                    @auth
-                        <a href="{{ route('booking.form') }}" wire:navigate class="ui-button rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 focus:ring-white">Забронировать стол</a>
-                    @else
-                        <a href="{{ route('register') }}" wire:navigate class="ui-button rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 focus:ring-white">Создать аккаунт</a>
-                    @endauth
+                    <a href="{{ route('booking.form') }}" wire:navigate class="ui-button rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 focus:ring-white">Забронировать стол</a>
                 </div>
             </div>
         </section>

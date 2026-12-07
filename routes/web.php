@@ -9,7 +9,7 @@ use App\Livewire\Forms\BookingForm;
 use App\Livewire\Halls\HallIndex;
 use App\Livewire\Halls\HallShow;
 use App\Livewire\Tariffs\TariffIndex;
-use App\Livewire\Tariffs\TariffShow;
+use App\Models\Tariff;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome');
@@ -38,9 +38,11 @@ Route::get('/halls', HallIndex::class)->name('halls.index');
 Route::get('/halls/{hall}', HallShow::class)->name('halls.show');
 
 Route::get('/tables', BilliardTableIndex::class)->name('billiard-tables.index');
-Route::get('/tables/{billiardTable}', BilliardTableShow::class)->name('billiard-tables.show');
+Route::get('/tables/{billiardTable}', BilliardTableShow::class)
+    ->middleware(['auth', 'admin'])->name('billiard-tables.show');
 
 Route::get('/tariffs', TariffIndex::class)->name('tariffs.index');
-Route::get('/tariffs/{tariff}', TariffShow::class)->name('tariffs.show');
+Route::get('/tariffs/{tariff}', fn (Tariff $tariff) => redirect()->route('tariffs.index', ['hall' => $tariff->hall_id]))
+    ->name('tariffs.show');
 
 require __DIR__.'/auth.php';

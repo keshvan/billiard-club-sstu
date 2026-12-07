@@ -37,12 +37,15 @@
                         <p class="catalog-kicker">{{ $table->gameType->name }}</p>
                         <span class="rounded-full px-3 py-1 text-xs font-medium {{ $table->is_active ? 'bg-[#EAF3EE] text-[#176B4D]' : 'bg-[#F7F8F5] text-[#78827A]' }}">{{ $table->is_active ? 'Доступен' : 'Недоступен' }}</span>
                     </div>
-                    <h2 class="catalog-title"><a href="{{ route('billiard-tables.show', $table) }}" wire:navigate class="hover:text-[#176B4D]">{{ $table->name }}</a></h2>
+                    <h2 class="catalog-title">{{ $table->name }}</h2>
                     <p class="mt-2 text-sm text-[#78827A]"><a href="{{ route('halls.show', $table->hall) }}" wire:navigate class="hover:text-[#176B4D]">{{ $table->hall->name }}</a></p>
                     <div class="mt-auto flex items-center justify-between border-t border-[#E3E8E2] pt-4 mt-5">
-                        <a href="{{ route('billiard-tables.show', $table) }}" wire:navigate class="ui-link text-sm">Подробнее <span aria-hidden="true">→</span></a>
+                        @if ($table->is_active)
+                            <a href="{{ route('booking.form', ['table' => $table->id]) }}" wire:navigate class="ui-link text-sm">Забронировать</a>
+                        @endif
                         @if (auth()->user()?->isAdmin())
-                            <div class="flex gap-3 text-xs text-[#78827A]">
+                            <div class="flex flex-wrap gap-3 text-xs text-[#78827A]">
+                                <a href="{{ route('billiard-tables.show', $table) }}" wire:navigate class="hover:text-[#176B4D]">Расписание</a>
                                 <button wire:click="edit({{ $table->id }})" class="hover:text-[#176B4D]">Изменить</button>
                                 <button wire:click="confirmDelete({{ $table->id }})" class="hover:text-[#A33F3F]">Удалить</button>
                             </div>
