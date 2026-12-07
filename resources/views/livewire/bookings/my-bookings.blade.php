@@ -5,6 +5,13 @@
         <p class="page-description">Здесь собраны ваши предстоящие и прошедшие игры.</p>
     </div>
 
+    @if (session()->has('success'))
+        <div class="ui-alert-success mb-5">{{ session('success') }}</div>
+    @endif
+    @if (session()->has('error'))
+        <p class="mb-5 text-sm text-[#A33F3F]" role="alert">{{ session('error') }}</p>
+    @endif
+
     <div class="space-y-4">
         @forelse ($bookings as $booking)
             @php
@@ -19,7 +26,7 @@
             <article wire:key="my-booking-{{ $booking->id }}" class="surface-pad">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <p class="catalog-kicker">Бронирование №{{ $booking->id }}</p>
+                        <p class="catalog-kicker">Бронирование {{ $booking->referenceCode() }}</p>
                         <h2 class="catalog-title mt-1">{{ $booking->billiardTable?->hall?->name ?? 'Зал клуба' }}</h2>
                         <p class="mt-1 text-sm text-[#78827A]">
                             Создано {{ $booking->created_at?->format('d.m.Y в H:i') }}
@@ -54,6 +61,15 @@
                         </p>
                     </div>
                 </div>
+                @if (in_array($booking->status, \App\Enums\BookingStatus::blocking(), true)
+                    && $booking->starts_at->isFuture()
+                    && $booking->attendance_status !== \App\Enums\AttendanceStatus::Arrived)
+                    <button type="button" class="ui-button-secondary mt-4"
+                            wire:click="cancel({{ $booking->id }})" wire:confirm="Отменить бронирование?"
+                            wire:loading.attr="disabled" wire:target="cancel({{ $booking->id }})">
+                        Отменить бронирование
+                    </button>
+                @endif
             </article>
         @empty
             <div class="surface-pad text-center">

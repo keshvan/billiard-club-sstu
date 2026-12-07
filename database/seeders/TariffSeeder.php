@@ -26,7 +26,7 @@ class TariffSeeder extends Seeder
             [
                 'hall_id' => $mainHall->id,
                 'game_type_id' => $russian->id,
-                'name' => 'Будни — день',
+                'name' => 'Ежедневно — день',
                 'day_of_week' => null,
                 'start_time' => '10:00',
                 'end_time' => '18:00',
@@ -37,7 +37,7 @@ class TariffSeeder extends Seeder
             [
                 'hall_id' => $mainHall->id,
                 'game_type_id' => $russian->id,
-                'name' => 'Будни — вечер',
+                'name' => 'Ежедневно — вечер',
                 'day_of_week' => null,
                 'start_time' => '18:00',
                 'end_time' => '23:00',
