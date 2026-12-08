@@ -14,6 +14,7 @@ use App\Livewire\Map\MapViewer;
 use App\Livewire\Bar\BarIndex;
 use App\Livewire\Halls\HallEditor;
 use Illuminate\Support\Facades\Route;
+use App\Livewire\Bar\BarItemIndex;
 
 Route::view('/', 'welcome');
 
@@ -51,6 +52,10 @@ Route::get('/tariffs/{tariff}', fn (Tariff $tariff) => redirect()->route('tariff
 Route::get('/map', MapViewer::class)->name('map');
 
 Route::get('/bar', BarIndex::class)->name('bar.index');
+
+Route::get('/admin/bar', BarItemIndex::class)
+    ->middleware(['auth', 'admin'])
+    ->name('admin.bar.index');
 
 Route::get('/admin/halls/{hall}/map', HallEditor::class)
     ->middleware(['auth', 'admin'])

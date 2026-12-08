@@ -60,9 +60,7 @@ new class extends Component
                             <x-dropdown-link :href="route('halls.index')" wire:navigate>Залы</x-dropdown-link>
                             <x-dropdown-link :href="route('billiard-tables.index')" wire:navigate>Столы</x-dropdown-link>
                             <x-dropdown-link :href="route('tariffs.index')" wire:navigate>Тарифы</x-dropdown-link>
-                            {{-- TODO: страница управления баром
                             <x-dropdown-link :href="route('admin.bar.index')" wire:navigate>Бар</x-dropdown-link>
-                            --}}
                         @endif
 
                         <div class="my-1 border-t border-[#E3E8E2]"></div>
