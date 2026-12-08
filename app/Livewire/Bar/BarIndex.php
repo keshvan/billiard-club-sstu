@@ -14,6 +14,6 @@ class BarIndex extends Component
     public function render()
     {
         $items = BarItem::orderBy('name')->paginate(12);
-        return view('components.bar-index');
+        return view('livewire.bar.bar-index', compact('items'));
     }
 }
