@@ -10,6 +10,7 @@ class Hall extends Model
     protected $fillable = [
         'name',
         'description',
+        'layout',
     ];
 
     public function billiardTables(): HasMany
@@ -20,5 +21,11 @@ class Hall extends Model
     public function tariffs(): HasMany
     {
         return $this->hasMany(Tariff::class);
+    }
+    protected function casts(): array
+    {
+        return [
+            'layout' => 'array',
+        ];
     }
 }
