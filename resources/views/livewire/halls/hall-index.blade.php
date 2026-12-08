@@ -38,6 +38,11 @@
                             <div class="flex gap-3 text-xs text-[#78827A]">
                                 <button wire:click="edit({{ $hall->id }})" class="hover:text-[#176B4D]">Изменить</button>
                                 <button wire:click="confirmDelete({{ $hall->id }})" class="hover:text-[#A33F3F]">Удалить</button>
+                                <a href="{{ route('admin.halls.map', $hall) }}"
+                                    wire:navigate
+                                    class="ui-button-secondary">
+                                        Карта
+                                </a>
                             </div>
                         @endif
                     </div>
