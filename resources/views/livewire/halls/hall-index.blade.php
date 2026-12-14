@@ -26,6 +26,9 @@
                 <article wire:key="hall-{{ $hall->id }}" class="catalog-card">
                     <p class="catalog-kicker">Зал клуба</p>
                     <h2 class="catalog-title"><a href="{{ route('halls.show', $hall) }}" wire:navigate class="hover:text-[#176B4D]">{{ $hall->name }}</a></h2>
+                    @if ($hall->has_bar)
+                        <span class="text-sm font-semibold text-[#176B4D]">Есть бар</span>
+                    @endif
                     <p class="catalog-copy">{{ $hall->description ?: 'Уютное пространство для игры и отдыха.' }}</p>
                     <div class="catalog-meta">
                         <span>Столы: {{ $hall->billiard_tables_count }}</span>
@@ -62,6 +65,10 @@
                         @error('form.name') <div class="text-sm text-[#A33F3F]">{{ $message }}</div> @enderror
                     </div>
 
+                    <label class="mb-4 flex items-center gap-2 text-sm font-medium">
+                        <input type="checkbox" wire:model="form.has_bar" class="rounded text-[#176B4D]">
+                        В зале есть бар
+                    </label>
                     <div class="mb-4">
                         <label for="description" class="ui-label">Описание</label>
                         <textarea id="description" rows="5" wire:model="form.description" class="ui-input w-full"></textarea>

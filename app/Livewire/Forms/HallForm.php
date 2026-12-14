@@ -17,6 +17,8 @@ class HallForm extends Form
 
     public ?string $description = null;
 
+    public bool $has_bar = false;
+
     protected function rules(): array
     {
         return [
@@ -26,6 +28,7 @@ class HallForm extends Form
                 'max:255',
                 Rule::unique('halls', 'name')->ignore($this->hall?->id),
             ],
+            'has_bar' => ['boolean'],
             'description' => ['nullable', 'string'],
         ];
     }
@@ -41,6 +44,7 @@ class HallForm extends Form
     public function setHall(Hall $hall): void
     {
         $this->hall = $hall;
+        $this->has_bar = (bool) $hall->has_bar;
         $this->name = $hall->name;
         $this->description = $hall->description;
     }
