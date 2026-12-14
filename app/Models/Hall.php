@@ -11,6 +11,7 @@ class Hall extends Model
         'name',
         'description',
         'layout',
+        'has_bar',
     ];
 
     public function billiardTables(): HasMany
@@ -25,6 +26,7 @@ class Hall extends Model
     protected function casts(): array
     {
         return [
+            'has_bar' => 'boolean',
             'layout' => 'array',
         ];
     }
