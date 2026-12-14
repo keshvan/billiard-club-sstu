@@ -1,6 +1,5 @@
 <div class="page-shell">
     <div class="mb-7">
-        <p class="catalog-kicker">Управление клубом</p>
         <h1 class="page-title mt-2">Бронирования</h1>
     </div>
 

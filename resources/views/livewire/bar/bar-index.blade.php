@@ -1,7 +1,6 @@
 <div class="page-shell">
     <div class="mb-6">
         <h1 class="page-title">Меню бара</h1>
-        <p class="page-description">Закуски и напитки, доступные в клубе.</p>
     </div>
 
     @if($items->isEmpty())

@@ -2,7 +2,6 @@
     <div class="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
             <h1 class="page-title">Карта клуба</h1>
-            <p class="page-description">Выберите зал и нажмите на стол, чтобы увидеть информацию и забронировать.</p>
         </div>
         @if(auth()->user()?->isAdmin() && $hall)
             <a href="{{ route('admin.halls.map', $hall['id']) }}" class="ui-button-secondary">

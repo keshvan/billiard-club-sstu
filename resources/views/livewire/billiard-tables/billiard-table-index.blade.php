@@ -1,9 +1,7 @@
 <div class="page-shell">
     <div class="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <p class="catalog-kicker">Выбор игры</p>
             <h1 class="page-title mt-2">Бильярдные столы</h1>
-            <p class="page-description">Найдите стол и тип игры для следующей партии.</p>
         </div>
         @if (auth()->user()?->isAdmin())
             <button wire:click="create" class="ui-button-primary">Добавить стол</button>

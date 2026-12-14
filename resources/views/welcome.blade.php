@@ -4,7 +4,6 @@
             <div class="absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10"></div>
             <div class="absolute -right-4 -top-12 h-48 w-48 rounded-full border border-white/10"></div>
             <div class="relative max-w-2xl">
-                <p class="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-[#D8E8DF]">Клуб · игра · встреча</p>
                 <h1 class="max-w-xl text-4xl font-semibold leading-tight text-white sm:text-5xl">Время для хорошей партии</h1>
                 <p class="mt-5 max-w-lg text-base leading-7 text-[#D8E8DF]">Выберите зал и стол, посмотрите тарифы и забронируйте удобное время.</p>
                 <div class="mt-8 flex flex-wrap gap-3">

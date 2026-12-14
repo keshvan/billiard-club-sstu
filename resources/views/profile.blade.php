@@ -1,7 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#176B4D]">Настройки аккаунта</p>
             <h1 class="mt-2 text-2xl font-semibold text-[#17211B]">Профиль</h1>
         </div>
     </x-slot>

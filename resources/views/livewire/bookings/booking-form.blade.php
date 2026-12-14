@@ -1,8 +1,6 @@
 <div class="page-shell">
     <div class="mb-7">
-        <p class="catalog-kicker">Ваша следующая партия</p>
         <h1 class="page-title mt-2">Забронировать стол</h1>
-        <p class="page-description">Выберите зал, стол и время. Стоимость рассчитается автоматически.</p>
     </div>
 
     @if (session()->has('success'))
