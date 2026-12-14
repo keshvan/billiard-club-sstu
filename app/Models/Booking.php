@@ -21,7 +21,7 @@ class Booking extends Model
         'guest_name', 'guest_phone', 'guest_email',
         'starts_at', 'ends_at',
         'status', 'expires_at', 'confirmed_at', 'cancelled_at',
-        'total_price', 'comment',
+        'total_price', 'price_breakdown', 'comment',
     ];
 
     protected function casts(): array

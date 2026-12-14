@@ -122,6 +122,7 @@
                         </p>
                     </div>
                 </div>
+                @include('livewire.bookings.bar-order')
 
                 @if ($booking->comment)
                     <div class="mt-4 rounded-lg bg-[#F7F8F5] px-4 py-3">
