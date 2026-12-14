@@ -2,6 +2,7 @@
 
 namespace App\Livewire\BilliardTables;
 
+use App\Enums\BookingStatus;
 use App\Livewire\Concerns\AuthorizesAdmin;
 use App\Livewire\Forms\BilliardTableForm;
 use App\Models\BilliardTable;
@@ -25,9 +26,16 @@ class BilliardTableIndex extends Component
     #[Url(except:'')]
     public string $hall = '';
 
+    public bool $freeOnly = false;
+
     public bool $showModal = false;
 
     public ?int $deletingId = null;
+
+    public function updatingFreeOnly(): void
+    {
+        $this->resetPage();
+    }
 
     public function updatingSearch(): void
     {
@@ -119,7 +127,14 @@ class BilliardTableIndex extends Component
 
     public function render()
     {
-        $tables = BilliardTable::with(['hall:id,name', 'gameType:id,name'])
+        $now = now();
+        $occupied = fn ($query) => $query->where('status', BookingStatus::Confirmed)
+            ->where('starts_at', '<=', $now)->where('ends_at', '>', $now);
+
+        $tables = BilliardTable::with(['hall:id,name,has_bar', 'gameType:id,name'])
+            ->withExists(['bookings as occupied' => $occupied])
+            ->when($this->freeOnly, fn ($query) => $query->where('is_active', true)
+                ->whereDoesntHave('bookings', $occupied))
             ->when($this->search !== '', fn ($q) => $q->where('name', 'like', "%{$this->search}%"))
             ->when($this->hall !== '', fn ($q) => $q->where('hall_id', $this->hall))
             ->orderBy('hall_id')
