@@ -26,7 +26,7 @@
         <div>
             <label for="booking-code" class="ui-label">Код заявки</label>
             <input id="booking-code" type="search" wire:model.live.debounce.300ms="bookingCode"
-                   placeholder="Код или последние 2 символа" autocomplete="off" class="ui-input">
+                   placeholder="Код" autocomplete="off" class="ui-input">
         </div>
         <div>
             <label for="booking-date" class="ui-label">Дата игры</label>
@@ -43,6 +43,14 @@
             <option value="expired">Истекла</option>
             <option value="completed">Завершена</option>
         </select>
+        <label for="booking-hall" class="sr-only">Фильтр по залу</label>
+        <select id="booking-hall" wire:model.live="hallId" class="ui-input w-full sm:max-w-xs">
+            <option value="">Все залы</option>
+            @foreach ($halls as $hall)
+                <option value="{{ $hall->id }}">{{ $hall->name }}</option>
+            @endforeach
+        </select>
+        <button type="button" wire:click="resetFilters" class="ui-button-secondary">Сбросить фильтры</button>
         <p class="self-center text-sm text-[#78827A]">Найдено {{ $bookings->total() }}</p>
     </div>
 

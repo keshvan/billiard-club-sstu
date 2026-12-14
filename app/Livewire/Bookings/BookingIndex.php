@@ -7,6 +7,7 @@ use App\Enums\BookingStatus;
 use App\Livewire\Concerns\AuthorizesAdmin;
 use App\Models\Booking;
 use App\Models\BilliardTable;
+use App\Models\Hall;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -24,6 +25,8 @@ class BookingIndex extends Component
 
     public string $bookingCode = '';
 
+    public string $hallId = '';
+
     public function updatedBookingCode(): void
     {
         $this->resetPage();
@@ -36,6 +39,17 @@ class BookingIndex extends Component
 
     public function updatedVisitDate(): void
     {
+        $this->resetPage();
+    }
+
+    public function updatedHallId(): void
+    {
+        $this->resetPage();
+    }
+
+    public function resetFilters(): void
+    {
+        $this->reset('bookingCode', 'visitDate', 'status', 'hallId');
         $this->resetPage();
     }
 
@@ -202,10 +216,14 @@ class BookingIndex extends Component
 
         $code = strtoupper(trim($this->bookingCode));
         $searchingByCode = $code !== '';
-        $query = Booking::with(['user', 'billiardTable.hall', 'billiardTable.gameType']);
+        $halls = Hall::query()->orderBy('name')->get(['id', 'name']);
+        $query = Booking::with(['user', 'billiardTable.hall', 'billiardTable.gameType'])
+            ->when($this->hallId !== '', fn ($query) => $query->whereHas('billiardTable', fn ($tables) => $tables
+                ->withTrashed()
+                ->where('hall_id', filter_var($this->hallId, FILTER_VALIDATE_INT) ?: 0)));
         if ($searchingByCode) {
             $suffix = str_starts_with($code, 'BC-') ? substr($code, 3) : $code;
-            if (!preg_match('/\A[A-Z0-9]{2,10}\z/', $suffix)) {
+            if (!preg_match('/\A[A-Z0-9]{1,10}\z/', $suffix)) {
                 $query->whereRaw('1 = 0');
             } elseif (strlen($suffix) === 10) {
                 $query->where('reference_code', 'BC-'.$suffix);
@@ -222,6 +240,6 @@ class BookingIndex extends Component
             ->orderBy('id')
             ->paginate(10);
 
-        return view('livewire.bookings.booking-index', compact('bookings', 'day', 'arrived', 'noShow', 'unmarked', 'searchingByCode'));
+        return view('livewire.bookings.booking-index', compact('bookings', 'halls', 'day', 'arrived', 'noShow', 'unmarked', 'searchingByCode'));
     }
 }
