@@ -37,4 +37,5 @@
             <dd>{{ number_format((float) $booking->total_price, 2, ',', ' ') }} ₽</dd>
         </div>
     </dl>
+    @include('livewire.bookings.bar-order')
 </div>

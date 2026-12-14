@@ -61,6 +61,7 @@
                         </p>
                     </div>
                 </div>
+                @include('livewire.bookings.bar-order')
                 @if (in_array($booking->status, \App\Enums\BookingStatus::blocking(), true)
                     && $booking->starts_at->isFuture()
                     && $booking->attendance_status !== \App\Enums\AttendanceStatus::Arrived)

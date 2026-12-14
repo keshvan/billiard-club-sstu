@@ -3,18 +3,26 @@
 namespace App\Models;
 
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 class BookingPrice
 {
     public static function calculate(BilliardTable $table, Carbon $start, Carbon $end): ?float
     {
-        $tariffs = Tariff::query()
-            ->where('hall_id', $table->hall_id)
-            ->where('game_type_id', $table->game_type_id)
+        return self::forInterval(self::tariffs($table->hall_id)->where('game_type_id', $table->game_type_id), $start, $end);
+    }
+
+    public static function tariffs(int $hallId): Collection
+    {
+        return Tariff::query()
+            ->where('hall_id', $hallId)
             ->orderByRaw('CASE WHEN day_of_week IS NULL THEN 1 ELSE 0 END')
             ->orderBy('id')
             ->get();
+    }
 
+    public static function forInterval(Collection $tariffs, Carbon $start, Carbon $end): ?float
+    {
         $boundaries = [$start->timestamp, $end->timestamp];
         $windows = [];
 
