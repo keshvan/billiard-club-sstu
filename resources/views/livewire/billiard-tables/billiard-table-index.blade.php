@@ -25,18 +25,26 @@
                     <option value="{{ $h->id }}">{{ $h->name }}</option>
                 @endforeach
             </select>
-
+            <label class="flex shrink-0 items-center gap-2 text-sm font-medium">
+                <input type="checkbox" wire:model.live="freeOnly" class="rounded text-[#176B4D]">
+                Свободны сейчас
+            </label>
         </div>
 
-        <div class="catalog-grid">
+        <div wire:poll.visible.30s class="catalog-grid">
             @forelse ($tables as $table)
                 <article wire:key="table-{{ $table->id }}" class="catalog-card">
                     <div class="flex items-start justify-between gap-3">
                         <p class="catalog-kicker">{{ $table->gameType->name }}</p>
-                        <span class="rounded-full px-3 py-1 text-xs font-medium {{ $table->is_active ? 'bg-[#EAF3EE] text-[#176B4D]' : 'bg-[#F7F8F5] text-[#78827A]' }}">{{ $table->is_active ? 'Доступен' : 'Недоступен' }}</span>
+                        <span @class(['rounded-full px-3 py-1 text-xs font-medium',
+                            'bg-[#F7F8F5] text-[#78827A]' => !$table->is_active,
+                            'bg-red-50 text-[#A33F3F]' => $table->is_active && $table->occupied,
+                            'bg-[#EAF3EE] text-[#176B4D]' => $table->is_active && !$table->occupied])>
+                            {{ !$table->is_active ? 'Недоступен' : ($table->occupied ? 'Сейчас занят' : 'Сейчас свободен') }}
+                        </span>
                     </div>
                     <h2 class="catalog-title">{{ $table->name }}</h2>
-                    <p class="mt-2 text-sm text-[#78827A]"><a href="{{ route('halls.show', $table->hall) }}" wire:navigate class="hover:text-[#176B4D]">{{ $table->hall->name }}</a></p>
+                    <p class="mt-2 text-sm text-[#78827A]"><a href="{{ route('halls.show', $table->hall) }}" wire:navigate class="hover:text-[#176B4D]">{{ $table->hall->name }}</a>@if ($table->hall->has_bar) · Есть бар @endif</p>
                     <div class="mt-auto flex items-center justify-between border-t border-[#E3E8E2] pt-4 mt-5">
                         @if ($table->is_active)
                             <a href="{{ route('booking.form', ['table' => $table->id]) }}" wire:navigate class="ui-link text-sm">Забронировать</a>
